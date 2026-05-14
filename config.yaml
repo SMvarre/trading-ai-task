@@ -1,0 +1,52 @@
+system:
+  population_size: 10
+  generations_to_keep: 10
+  evolution_interval_hours: 24
+  workers: 2
+
+training:
+  history_lookback_days: 90
+  backtest_candles: 5000
+  batch_size: 32
+  learning_rate: 0.001
+
+selection:
+  weights:
+    sharpe: 0.40
+    profit: 0.25
+    drawdown: 0.20
+    winrate: 0.15
+  kill_threshold: 50
+  reproduce_count: 10
+
+mutation:
+  rates:
+    parameter: 0.30
+    architecture: 0.10
+    indicators: 0.20
+    strategy: 0.10
+    risk: 0.15
+
+risk:
+  max_position_size: 0.1
+  default_stop_loss: 0.05
+  default_take_profit: 0.10
+
+trading:
+  symbols:
+    - ^NSEI
+  timeframes:
+    - 1d
+  data:
+    start_date: "2026-01-01"
+    end_date: "2026-12-31"
+
+dashboard:
+  host: 0.0.0.0
+  port: 8000
+  refresh_rate: 1
+
+memory:
+  redis_host: localhost
+  redis_port: 6379
+  ttl_hours: 168
